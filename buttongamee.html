@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>button game</title>
+        <style>
+            body {
+                font-family: monospace;
+                text-align: center;
+                margin-top: 50px;
+            }
+
+            .container {
+                position: relative;
+                height: 300px;
+            }
+
+            #moveButton {
+                position: absolute;
+                padding: 10px 20px;
+                background-color: lightgoldenrodyellow;
+                border: none;
+                cursor: pointer;
+            }
+
+            #redirectButton {
+                padding: 10px 20px;
+                background-color: lightcoral;
+                border: none;
+                cursor: pointer;
+                margin-top: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>catch me if u can</h1>
+
+        <div class="container">
+            <button id="moveButton">catch me</button>
+        </div>
+
+        <button id="redirectButton">go to another page</button>
+
+        <script>
+            const moveButton = document.getElementById('moveButton');
+            const container = document.querySelector('.container');
+            const redirectButton = document.getElementById('redirectButton');
+
+            moveButton.addEventListener('mouseover', () => {
+                const x = Math.floor(Math.random() * (container.clientWidth - moveButton.clientWidth));
+                const y = Math.floor(Math.random() * (container.clientHeight - moveButton.clientHeight));
+                moveButton.style.left = `${x}px`;
+                moveButton.style.top = `${y}px`;
+            });
+
+            redirectButton.addEventListener('click', () => {
+                window.location.href = "https://neal.fun";
+            });
+        </script>
+    </body>
+</html>
